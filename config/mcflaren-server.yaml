@@ -1,0 +1,35 @@
+---
+daemon:
+  log:
+    level: debug
+  tooling:
+    http_listen_address: 127.0.0.1:8085
+    metrics_path: /metrics
+  graceful_wait: 1s
+httpapi:
+  listen_address: 127.0.0.1:8088
+userdb:
+  users:
+    - id: deadbeaf
+      login: user1
+      sessions:
+        - "u1token1"
+        - "u1token2"
+      disabled: false
+    - id: deafdeed
+      login: user2
+      sessions:
+        - "u2token1"
+    - id: defacedfoe
+      login: userbaned
+      sessions:
+        - "u2token1"
+      disabled: true
+msgdb:
+  dialog:
+    - owner: "deadbeaf"
+      peer: "deafdeed"
+      created: "2025-01-22T12:36:05.543Z"
+      updated: "2025-02-01T22:41:36.934Z"
+      bidirectional: true
+      hidden: false
